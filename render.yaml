@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: iwc-2026
+    env: static
+    staticPublishPath: .
+    buildCommand: ""
