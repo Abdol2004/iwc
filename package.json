@@ -1,0 +1,8 @@
+{
+  "name": "iwc-2026",
+  "version": "1.0.0",
+  "description": "Ilorin Web3 Conference 2026 Landing Page",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

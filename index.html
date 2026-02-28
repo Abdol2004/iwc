@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ilorin Web3 Conference 2026 — Building Africa's Decentralized Tomorrow</title>
+    <meta name="description" content="April 18, 2026 · Ilorin Innovative Hub · Building Africa's Decentralized Tomorrow from the Heart of the Middle Belt.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+    /* ─── RESET & TOKENS ─────────────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+        --bg0:   #050914;
+        --bg1:   #070d1e;
+        --bg2:   #0a1228;
+        --bg3:   #0e1834;
+        --blue:  #1641e8;
+        --blue2: #2255f5;
+        --red:   #e63518;
+        --grn:   #14d44e;
+        --cream: #f0dcaa;
+        --wht:   #ffffff;
+        --dim:   rgba(255,255,255,0.52);
+        --faint: rgba(255,255,255,0.08);
+        --bdr:   rgba(255,255,255,0.07);
+        --bdr2:  rgba(255,255,255,0.13);
+        --blueglow: rgba(22,65,232,0.18);
+        --grnglow:  rgba(20,212,78,0.15);
+        --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background: var(--bg0);
+        color: var(--wht);
+        line-height: 1.6;
+        overflow-x: hidden;
+    }
+
+    /* ─── SCROLL PROGRESS ────────────────────────────────────── */
+    #progress {
+        position: fixed; top: 0; left: 0; z-index: 2000;
+        height: 2px; width: 0%; background: var(--grn);
+        transition: width 0.1s linear;
+    }
+
+    /* ─── ANIMATIONS ─────────────────────────────────────────── */
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(36px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+    }
+    @keyframes scaleUp {
+        from { opacity: 0; transform: scale(0.93) translateY(20px); }
+        to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes gradientMove {
+        0%   { background-position: 0% 50%; }
+        50%  { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    @keyframes borderGlow {
+        0%, 100% { box-shadow: 0 0 0 1px rgba(22,65,232,0.25), 0 0 32px rgba(22,65,232,0.1); }
+        50%       { box-shadow: 0 0 0 1px rgba(22,65,232,0.45), 0 0 48px rgba(22,65,232,0.2); }
+    }
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50%       { transform: translateY(-10px); }
+    }
+    @keyframes spinSlow {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
+    }
+
+    /* Scroll-reveal base states */
+    [data-a] {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+    }
+    [data-a="scale"] {
+        transform: scale(0.94) translateY(16px);
+        transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+    [data-a="left"] {
+        transform: translateX(-28px);
+        transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+    }
+    [data-a="right"] {
+        transform: translateX(28px);
+        transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+    }
+    .in-view[data-a] {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    /* Stagger children */
+    .stagger > * { opacity: 0; transform: translateY(28px); transition: opacity 0.65s var(--ease), transform 0.65s var(--ease); }
+    .stagger.in-view > *:nth-child(1) { opacity:1; transform:none; transition-delay: 0.05s; }
+    .stagger.in-view > *:nth-child(2) { opacity:1; transform:none; transition-delay: 0.15s; }
+    .stagger.in-view > *:nth-child(3) { opacity:1; transform:none; transition-delay: 0.25s; }
+    .stagger.in-view > *:nth-child(4) { opacity:1; transform:none; transition-delay: 0.35s; }
+    .stagger.in-view > *:nth-child(5) { opacity:1; transform:none; transition-delay: 0.45s; }
+    .stagger.in-view > *:nth-child(6) { opacity:1; transform:none; transition-delay: 0.55s; }
+
+    /* ─── HELPERS ────────────────────────────────────────────── */
+    .container { max-width: 1180px; margin: 0 auto; }
+    section { padding: 7rem 2rem; }
+
+    .sec-label {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--grn);
+        margin-bottom: 0.6rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+    .sec-label::before {
+        content: '';
+        display: block;
+        width: 20px; height: 1.5px;
+        background: var(--grn);
+        flex-shrink: 0;
+    }
+
+    .sec-title {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+        letter-spacing: 0.03em;
+        line-height: 0.95;
+        margin-bottom: 1.5rem;
+    }
+
+    .acc-g  { color: var(--grn); }
+    .acc-r  { color: var(--red); }
+    .acc-b  { color: var(--blue2); }
+    .acc-cr { color: var(--cream); }
+
+    /* Buttons */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 0.85rem;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 0.9rem 2.2rem;
+        border-radius: 3px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.25s var(--ease);
+        position: relative;
+        overflow: hidden;
+    }
+    .btn::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: white;
+        opacity: 0;
+        transition: opacity 0.25s;
+    }
+    .btn:hover::after { opacity: 0.06; }
+
+    .btn-solid {
+        background: var(--grn);
+        color: #050914;
+        box-shadow: 0 0 0 0 rgba(20,212,78,0);
+    }
+    .btn-solid:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px rgba(20,212,78,0.28);
+    }
+
+    .btn-ghost {
+        background: transparent;
+        color: var(--wht);
+        border: 1.5px solid var(--bdr2);
+    }
+    .btn-ghost:hover {
+        border-color: rgba(255,255,255,0.35);
+        transform: translateY(-2px);
+    }
+
+    .btn-blue {
+        background: var(--blue);
+        color: var(--wht);
+        box-shadow: 0 0 0 0 rgba(22,65,232,0);
+    }
+    .btn-blue:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px rgba(22,65,232,0.35);
+    }
+
+    .btn-luma {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        width: 100%;
+        padding: 1.1rem;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 0.95rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        text-decoration: none;
+        background: var(--grn);
+        color: #050914;
+        border-radius: 4px;
+        transition: all 0.25s var(--ease);
+        box-shadow: 0 0 32px rgba(20,212,78,0.18);
+    }
+    .btn-luma:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 40px rgba(20,212,78,0.32);
+    }
+
+    /* ─── PIXEL DIVIDER ──────────────────────────────────────── */
+    .pxdiv {
+        display: flex;
+        height: 40px;
+    }
+    .px { flex: 1; }
+    .px-g { background: var(--grn); }
+    .px-c { background: var(--cream); }
+    .px-w { background: #fff; }
+    .px-b { background: var(--blue); }
+    .px-d { background: var(--bg0); }
+
+    /* ─── NAVIGATION ─────────────────────────────────────────── */
+    nav {
+        position: fixed; top: 0; left: 0; right: 0;
+        z-index: 1000;
+        padding: 0 2.5rem;
+        height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(5,9,20,0.82);
+        backdrop-filter: blur(20px) saturate(160%);
+        -webkit-backdrop-filter: blur(20px) saturate(160%);
+        border-bottom: 1px solid var(--bdr);
+        transition: background 0.3s, border-color 0.3s;
+    }
+    nav.scrolled {
+        background: rgba(5,9,20,0.96);
+        border-bottom-color: rgba(255,255,255,0.09);
+    }
+
+    .nav-logo {
+        display: flex; align-items: center; gap: 0.7rem;
+        text-decoration: none;
+        flex-shrink: 0;
+    }
+    .nav-logo img {
+        width: 34px; height: 34px; object-fit: contain;
+        transition: transform 0.3s var(--ease);
+    }
+    .nav-logo:hover img { transform: rotate(-8deg) scale(1.08); }
+
+    .nav-logo-text {
+        display: flex; flex-direction: column; line-height: 1.1;
+    }
+    .nav-logo-text .line1 {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 1.05rem;
+        letter-spacing: 0.08em;
+        color: var(--wht);
+    }
+    .nav-logo-text .line2 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.6rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--grn);
+    }
+
+    .nav-links {
+        display: flex; align-items: center;
+        gap: 2.25rem; list-style: none;
+    }
+    .nav-links a {
+        text-decoration: none;
+        color: var(--dim);
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.86rem;
+        font-weight: 500;
+        letter-spacing: 0.03em;
+        transition: color 0.2s;
+        position: relative;
+    }
+    .nav-links a::after {
+        content: '';
+        position: absolute;
+        bottom: -3px; left: 0;
+        width: 0; height: 1.5px;
+        background: var(--grn);
+        transition: width 0.25s var(--ease);
+    }
+    .nav-links a:hover { color: var(--wht); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+        background: var(--grn) !important;
+        color: #060c1c !important;
+        padding: 0.52rem 1.3rem !important;
+        border-radius: 3px;
+        font-weight: 700 !important;
+        transition: all 0.25s var(--ease) !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover {
+        background: #0fba40 !important;
+        box-shadow: 0 6px 20px rgba(20,212,78,0.3) !important;
+        transform: translateY(-1px) !important;
+    }
+
+    .hamburger {
+        display: none; flex-direction: column;
+        gap: 5px; cursor: pointer;
+        background: none; border: none; padding: 4px;
+    }
+    .hamburger span {
+        display: block; width: 22px; height: 1.5px;
+        background: var(--wht); border-radius: 2px;
+        transition: all 0.3s var(--ease);
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4.5px, 4.5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4.5px, -4.5px); }
+
+    /* ─── HERO ───────────────────────────────────────────────── */
+    .hero {
+        min-height: 100vh;
+        background:
+            radial-gradient(ellipse at 15% 0%,   rgba(22,65,232,0.45) 0%, transparent 55%),
+            radial-gradient(ellipse at 85% 100%, rgba(22,65,232,0.25) 0%, transparent 50%),
+            radial-gradient(ellipse at 50% 50%,  rgba(5,9,20,0)       0%, rgba(5,9,20,0.6) 100%),
+            var(--bg0);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 9rem 2rem 6rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* animated grid */
+    .hero-grid {
+        position: absolute; inset: 0; pointer-events: none;
+        background-image:
+            linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+        background-size: 52px 52px;
+        animation: gridFloat 20s linear infinite;
+    }
+    @keyframes gridFloat {
+        0%   { background-position: 0px 0px; }
+        100% { background-position: 52px 52px; }
+    }
+
+    /* glow orbs */
+    .hero-orb {
+        position: absolute; border-radius: 50%; filter: blur(80px);
+        pointer-events: none;
+    }
+    .hero-orb-1 {
+        width: 500px; height: 500px;
+        background: rgba(22,65,232,0.2);
+        top: -100px; left: -100px;
+        animation: float 12s ease-in-out infinite;
+    }
+    .hero-orb-2 {
+        width: 400px; height: 400px;
+        background: rgba(22,65,232,0.12);
+        bottom: -80px; right: -80px;
+        animation: float 16s ease-in-out infinite reverse;
+    }
+
+    .hero-logo {
+        position: relative;
+        margin-bottom: 2rem;
+        animation: fadeIn 0.8s var(--ease) both;
+    }
+    .hero-logo img {
+        width: 88px; height: 88px; object-fit: contain;
+        filter: drop-shadow(0 0 28px rgba(22,65,232,0.45));
+        animation: float 8s ease-in-out infinite;
+    }
+
+    .hero-pill {
+        position: relative;
+        display: inline-block;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.14);
+        color: var(--cream);
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.74rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 0.45rem 1.25rem;
+        border-radius: 100px;
+        margin-bottom: 2.25rem;
+        animation: fadeUp 0.7s 0.2s var(--ease) both;
+    }
+    /* live dot */
+    .hero-pill::before {
+        content: '';
+        display: inline-block;
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: var(--grn);
+        margin-right: 0.55rem;
+        vertical-align: middle;
+        box-shadow: 0 0 0 0 rgba(20,212,78,0.7);
+        animation: livePulse 2s infinite;
+    }
+    @keyframes livePulse {
+        0%   { box-shadow: 0 0 0 0 rgba(20,212,78,0.7); }
+        70%  { box-shadow: 0 0 0 7px rgba(20,212,78,0); }
+        100% { box-shadow: 0 0 0 0 rgba(20,212,78,0); }
+    }
+
+    .hero-title {
+        position: relative;
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: clamp(4.8rem, 12vw, 11rem);
+        line-height: 0.88;
+        letter-spacing: 0.025em;
+        margin-bottom: 2rem;
+    }
+    .hero-title .plain { display: block; color: var(--wht); animation: fadeUp 0.7s 0.35s var(--ease) both; }
+    .hero-title .red   {
+        display: inline-block; background: var(--red); color: var(--wht);
+        padding: 0.02em 0.15em; margin: 0.04em 0;
+        animation: fadeUp 0.7s 0.48s var(--ease) both;
+    }
+    .hero-title .green {
+        display: inline-block; background: var(--grn); color: var(--bg0);
+        padding: 0.02em 0.15em; margin: 0.04em 0;
+        animation: fadeUp 0.7s 0.6s var(--ease) both;
+    }
+    .hero-year {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 0.7em; height: 0.7em;
+        background: var(--cream); color: var(--bg0);
+        font-family: 'Space Grotesk', sans-serif; font-weight: 800;
+        font-size: 0.175em; border-radius: 50%;
+        margin-left: 0.1em; vertical-align: middle;
+        position: relative; top: -0.1em;
+    }
+
+    .hero-theme {
+        position: relative;
+        font-family: 'Inter', sans-serif;
+        font-size: clamp(0.88rem, 1.7vw, 1.05rem);
+        color: rgba(255,255,255,0.72);
+        max-width: 540px; margin: 0 auto 3rem;
+        font-weight: 300; line-height: 1.7;
+        animation: fadeUp 0.7s 0.72s var(--ease) both;
+    }
+
+    .hero-meta {
+        position: relative;
+        display: flex; align-items: center; justify-content: center;
+        gap: 2rem; flex-wrap: wrap;
+        margin-bottom: 3rem;
+        animation: fadeUp 0.7s 0.84s var(--ease) both;
+    }
+    .hero-meta-item { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+    .hm-label {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.65rem; font-weight: 600;
+        letter-spacing: 0.15em; text-transform: uppercase;
+        color: rgba(255,255,255,0.38);
+    }
+    .hm-val {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.9rem; font-weight: 600; color: var(--wht);
+    }
+    .hero-sep { width: 1px; height: 32px; background: var(--bdr2); }
+
+    .hero-actions {
+        position: relative;
+        display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+        animation: fadeUp 0.7s 0.96s var(--ease) both;
+    }
+
+    .hero-scroll {
+        position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+        display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+        opacity: 0.4; animation: fadeIn 1s 1.5s var(--ease) both;
+        cursor: pointer;
+    }
+    .hero-scroll span {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .scroll-line {
+        width: 1px; height: 40px; background: linear-gradient(to bottom, var(--wht), transparent);
+        animation: scrollBounce 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollBounce {
+        0%, 100% { transform: scaleY(1); opacity: 0.4; }
+        50% { transform: scaleY(0.6); opacity: 0.8; }
+    }
+
+    /* ─── OVERVIEW ───────────────────────────────────────────── */
+    .overview { background: var(--bg1); }
+
+    .overview-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 5rem; align-items: center;
+    }
+
+    .overview-text p {
+        color: var(--dim); font-size: 0.97rem;
+        font-weight: 300; line-height: 1.8;
+        margin-bottom: 1.2rem;
+    }
+    .overview-text p:last-child { margin-bottom: 0; }
+
+    .stat-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+        background: var(--bdr);
+        border: 1px solid var(--bdr);
+        border-radius: 8px; overflow: hidden;
+    }
+    .stat-card {
+        background: var(--bg2); padding: 2rem 1.5rem;
+        display: flex; flex-direction: column; gap: 0.4rem;
+        transition: background 0.25s;
+    }
+    .stat-card:hover { background: var(--bg3); }
+
+    .stat-num {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 3rem; letter-spacing: 0.03em; line-height: 1;
+        color: var(--grn);
+    }
+    .stat-lbl {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.8rem; font-weight: 500;
+        color: rgba(255,255,255,0.42);
+    }
+
+    /* ─── WHY ────────────────────────────────────────────────── */
+    .why { background: var(--bg0); }
+
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+
+    .why-card {
+        background: var(--bg2);
+        border: 1px solid var(--bdr);
+        border-radius: 6px; padding: 2.5rem;
+        transition: border-color 0.3s, transform 0.3s var(--ease), box-shadow 0.3s;
+    }
+    .why-card:hover {
+        border-color: rgba(22,65,232,0.4);
+        transform: translateY(-4px);
+        box-shadow: 0 16px 48px rgba(22,65,232,0.12);
+    }
+    .why-card-badge {
+        display: inline-block;
+        background: var(--grn); color: var(--bg0);
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.68rem; font-weight: 700;
+        letter-spacing: 0.12em; text-transform: uppercase;
+        padding: 0.3rem 0.8rem; border-radius: 2px; margin-bottom: 1.5rem;
+    }
+    .why-card-badge.red { background: var(--red); color: var(--wht); }
+
+    .why-card p {
+        font-size: 0.93rem; color: var(--dim); line-height: 1.75; margin-bottom: 1rem;
+    }
+    .why-card p:last-child { margin-bottom: 0; }
+
+    .dot-list { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .dot-list li {
+        display: flex; align-items: flex-start; gap: 0.75rem;
+        font-size: 0.9rem; color: var(--dim); line-height: 1.5;
+    }
+    .dot-list li::before {
+        content: ''; flex-shrink: 0;
+        width: 6px; height: 6px; border-radius: 50%;
+        background: var(--grn); margin-top: 0.47em;
+    }
+
+    /* ─── OBJECTIVES ─────────────────────────────────────────── */
+    .objectives { background: var(--bg1); }
+
+    .obj-grid {
+        display: grid; grid-template-columns: repeat(4,1fr);
+        gap: 1px; background: var(--bdr);
+        border: 1px solid var(--bdr); border-radius: 6px; overflow: hidden;
+        margin-top: 3rem;
+    }
+    .obj-card {
+        background: var(--bg2); padding: 2rem 1.5rem;
+        transition: background 0.25s;
+        position: relative; overflow: hidden;
+    }
+    .obj-card::before {
+        content: '';
+        position: absolute; top: 0; left: 0; right: 0; height: 2px;
+        opacity: 0; transition: opacity 0.3s;
+    }
+    .obj-card:hover { background: var(--bg3); }
+    .obj-card:hover::before { opacity: 1; }
+    .obj-card:nth-child(1)::before { background: var(--grn); }
+    .obj-card:nth-child(2)::before { background: var(--red); }
+    .obj-card:nth-child(3)::before { background: var(--cream); }
+    .obj-card:nth-child(4)::before { background: var(--blue2); }
+
+    .obj-num {
+        font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem;
+        line-height: 1; margin-bottom: 1rem;
+        color: rgba(255,255,255,0.12);
+    }
+    .obj-bar { width: 24px; height: 2px; border-radius: 1px; margin-bottom: 1rem; }
+    .obj-title {
+        font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+        font-size: 0.9rem; margin-bottom: 0.6rem; color: var(--wht);
+    }
+    .obj-desc { font-size: 0.84rem; color: var(--dim); line-height: 1.65; }
+
+    /* ─── PROGRAM ────────────────────────────────────────────── */
+    .program { background: var(--bg0); }
+
+    .prog-grid {
+        display: grid; grid-template-columns: 1fr 1fr;
+        gap: 1.5rem; margin-top: 3rem;
+    }
+    .prog-card {
+        background: var(--bg2); border: 1px solid var(--bdr); border-radius: 6px;
+        padding: 2rem;
+        transition: border-color 0.3s, transform 0.3s var(--ease), box-shadow 0.3s;
+    }
+    .prog-card:hover {
+        border-color: var(--bdr2); transform: translateY(-3px);
+        box-shadow: 0 12px 36px rgba(0,0,0,0.3);
+    }
+    .prog-card.full { grid-column: 1 / -1; }
+
+    .prog-badge {
+        display: inline-block; background: rgba(20,212,78,0.1);
+        border: 1px solid rgba(20,212,78,0.25);
+        color: var(--grn);
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.7rem; font-weight: 700;
+        letter-spacing: 0.1em; text-transform: uppercase;
+        padding: 0.3rem 0.75rem; border-radius: 3px; margin-bottom: 1.2rem;
+    }
+    .prog-desc { font-size: 0.88rem; color: var(--dim); line-height: 1.7; margin-bottom: 1rem; }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+        background: var(--faint); color: rgba(255,255,255,0.65);
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.74rem; font-weight: 500;
+        padding: 0.25rem 0.7rem; border-radius: 100px;
+        border: 1px solid var(--bdr);
+    }
+
+    /* ─── AUDIENCE ───────────────────────────────────────────── */
+    .audience { background: var(--bg1); }
+
+    .aud-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--bdr); border: 1px solid var(--bdr); border-radius: 6px; overflow: hidden; margin-top: 3rem; }
+    .aud-card {
+        background: var(--bg2); padding: 2rem;
+        transition: background 0.25s;
+    }
+    .aud-card:hover { background: var(--bg3); }
+
+    .aud-badge {
+        display: inline-block; background: rgba(240,220,170,0.1);
+        border: 1px solid rgba(240,220,170,0.2); color: var(--cream);
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.68rem; font-weight: 700;
+        letter-spacing: 0.1em; text-transform: uppercase;
+        padding: 0.28rem 0.75rem; border-radius: 3px; margin-bottom: 1.2rem;
+    }
+    .aud-list { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+    .aud-list li {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.86rem; color: var(--dim); line-height: 1.4;
+        padding-left: 1rem; position: relative;
+    }
+    .aud-list li::before {
+        content: '';
+        position: absolute; left: 0; top: 0.52em;
+        width: 4px; height: 4px; border-radius: 50%;
+        background: rgba(22,65,232,0.8);
+    }
+
+    /* ─── TEAM ───────────────────────────────────────────────── */
+    .team { background: var(--bg0); }
+
+    .team-grid {
+        display: grid; grid-template-columns: repeat(5,1fr);
+        gap: 1.25rem; margin-top: 3rem;
+    }
+    .team-card {
+        background: var(--bg2); border: 1px solid var(--bdr); border-radius: 6px;
+        padding: 1.75rem 1.25rem; text-align: center;
+        transition: border-color 0.3s, transform 0.3s var(--ease), box-shadow 0.3s;
+    }
+    .team-card:hover {
+        border-color: rgba(20,212,78,0.3);
+        transform: translateY(-4px);
+        box-shadow: 0 12px 36px rgba(0,0,0,0.3);
+    }
+    .team-av {
+        width: 56px; height: 56px; border-radius: 50%;
+        background: linear-gradient(135deg, var(--blue), rgba(22,65,232,0.4));
+        border: 1px solid rgba(22,65,232,0.3);
+        display: flex; align-items: center; justify-content: center;
+        font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 0.05em;
+        color: rgba(255,255,255,0.85);
+        margin: 0 auto 1rem;
+    }
+    .team-name {
+        font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+        font-size: 0.85rem; color: var(--wht); margin-bottom: 0.35rem; line-height: 1.3;
+    }
+    .team-role { font-size: 0.74rem; color: var(--dim); line-height: 1.45; }
+
+    /* ─── EVENTS ─────────────────────────────────────────────── */
+    .events { background: var(--bg1); }
+
+    .events-grid {
+        display: grid; grid-template-columns: 1fr 1fr;
+        gap: 2rem; margin-top: 3rem; align-items: start;
+    }
+
+    /* Event card */
+    .ev-card {
+        background: var(--bg2); border: 1px solid var(--bdr);
+        border-radius: 6px; overflow: hidden;
+        transition: border-color 0.3s;
+    }
+    .ev-card:hover { border-color: var(--bdr2); }
+
+    .ev-head {
+        background: linear-gradient(135deg, var(--blue) 0%, #0d2dc2 100%);
+        padding: 2rem; position: relative; overflow: hidden;
+    }
+    .ev-head::before {
+        content: '';
+        position: absolute; inset: 0;
+        background-image:
+            linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+        background-size: 24px 24px;
+    }
+
+    .ev-tag {
+        position: relative;
+        display: inline-block; background: var(--grn); color: var(--bg0);
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.67rem; font-weight: 700;
+        letter-spacing: 0.12em; text-transform: uppercase;
+        padding: 0.28rem 0.75rem; border-radius: 2px; margin-bottom: 1rem;
+    }
+    .ev-title {
+        position: relative;
+        font-family: 'Bebas Neue', sans-serif; font-size: 2rem;
+        letter-spacing: 0.03em; color: var(--wht);
+        line-height: 1.08; margin-bottom: 0.5rem;
+    }
+    .ev-theme {
+        position: relative;
+        font-size: 0.8rem; color: rgba(255,255,255,0.6);
+        font-style: italic; line-height: 1.5;
+    }
+
+    .ev-body { padding: 1.75rem 2rem; }
+    .ev-row {
+        display: flex; align-items: flex-start; gap: 1rem;
+        padding: 0.8rem 0; border-bottom: 1px solid var(--bdr);
+    }
+    .ev-row:last-child { border-bottom: none; }
+    .ev-lbl {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.65rem; font-weight: 700;
+        letter-spacing: 0.12em; text-transform: uppercase;
+        color: rgba(255,255,255,0.3); min-width: 72px; flex-shrink: 0; padding-top: 0.1rem;
+    }
+    .ev-val {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.88rem; font-weight: 600; color: var(--wht); line-height: 1.4;
+    }
+
+    /* Registration block */
+    .reg-block {
+        background: var(--bg2); border: 1px solid var(--bdr);
+        border-radius: 6px; padding: 2.5rem;
+        display: flex; flex-direction: column; gap: 1.5rem;
+    }
+
+    .reg-header h3 {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 2.4rem; letter-spacing: 0.03em;
+        color: var(--wht); margin-bottom: 0.5rem;
+    }
+    .reg-header p { font-size: 0.88rem; color: var(--dim); line-height: 1.65; }
+
+    .reg-perks { display: flex; flex-direction: column; gap: 0.6rem; }
+    .reg-perk {
+        display: flex; align-items: center; gap: 0.75rem;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.85rem; color: var(--dim);
+    }
+    .reg-perk-dot {
+        width: 6px; height: 6px; border-radius: 50%;
+        background: var(--grn); flex-shrink: 0;
+    }
+
+    .reg-divider { height: 1px; background: var(--bdr); }
+
+    .reg-note {
+        text-align: center;
+        font-size: 0.74rem; color: rgba(255,255,255,0.28);
+        line-height: 1.6;
+    }
+
+    /* ─── CONTACT ────────────────────────────────────────────── */
+    .contact {
+        background: linear-gradient(135deg, #0b1e9e 0%, var(--blue) 50%, #0d2dc2 100%);
+        padding: 7rem 2rem;
+        text-align: center; position: relative; overflow: hidden;
+    }
+    .contact::before {
+        content: '';
+        position: absolute; inset: 0;
+        background-image:
+            linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+        background-size: 48px 48px;
+    }
+
+    .contact-inner { position: relative; }
+
+    .contact .sec-label { justify-content: center; color: rgba(255,255,255,0.45); }
+    .contact .sec-label::before { background: rgba(255,255,255,0.3); }
+
+    .contact-title {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: clamp(2.8rem, 7vw, 6rem);
+        letter-spacing: 0.025em; line-height: 0.93;
+        margin-bottom: 1.5rem;
+    }
+    .contact-sub {
+        font-size: 1rem; color: rgba(255,255,255,0.68);
+        max-width: 460px; margin: 0 auto 3.5rem;
+        font-weight: 300; line-height: 1.7;
+    }
+
+    .contact-links {
+        display: flex; flex-direction: column;
+        align-items: center; gap: 1.75rem; margin-bottom: 3.5rem;
+    }
+    .cl-lbl {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.65rem; font-weight: 600;
+        letter-spacing: 0.16em; text-transform: uppercase;
+        color: rgba(255,255,255,0.38); margin-bottom: 0.2rem;
+    }
+    .cl-link {
+        font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+        font-size: 1.05rem; color: var(--cream); text-decoration: none;
+        transition: color 0.2s; letter-spacing: 0.01em;
+    }
+    .cl-link:hover { color: var(--wht); }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    footer {
+        background: #03060f; padding: 1.75rem 2.5rem;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .foot-inner {
+        max-width: 1180px; margin: 0 auto;
+        display: flex; align-items: center; justify-content: space-between;
+        flex-wrap: wrap; gap: 1rem;
+    }
+    .foot-copy {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.78rem; color: rgba(255,255,255,0.22);
+    }
+    .foot-links { display: flex; gap: 2rem; list-style: none; }
+    .foot-links a {
+        font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem;
+        color: rgba(255,255,255,0.28); text-decoration: none; transition: color 0.2s;
+    }
+    .foot-links a:hover { color: rgba(255,255,255,0.65); }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 1100px) {
+        .obj-grid  { grid-template-columns: repeat(2,1fr); }
+        .team-grid { grid-template-columns: repeat(3,1fr); }
+    }
+
+    @media (max-width: 900px) {
+        .spon-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+        nav { padding: 0 1.25rem; }
+
+        .nav-links {
+            display: none; position: absolute;
+            top: 68px; left: 0; right: 0;
+            flex-direction: column; gap: 0;
+            background: rgba(5,9,20,0.98);
+            border-bottom: 1px solid var(--bdr);
+            padding: 0.75rem 0 1rem;
+        }
+        .nav-links.open { display: flex; }
+        .nav-links li { width: 100%; }
+        .nav-links a { display: block; padding: 0.8rem 1.5rem; }
+        .nav-cta {
+            display: block; margin: 0.5rem 1.5rem 0;
+            text-align: center; border-radius: 3px;
+        }
+        .nav-links a::after { display: none; }
+        .hamburger { display: flex; }
+
+        section { padding: 5rem 1.25rem; }
+
+        .overview-grid,
+        .why-grid,
+        .prog-grid,
+        .events-grid { grid-template-columns: 1fr; }
+
+        .aud-grid  { grid-template-columns: 1fr; background: none; border: none; border-radius: 0; gap: 1rem; }
+        .aud-card  { border: 1px solid var(--bdr); border-radius: 6px; }
+        .stat-grid { grid-template-columns: 1fr 1fr; }
+        .obj-grid  { grid-template-columns: 1fr; background: none; border: none; border-radius: 0; gap: 1rem; }
+        .obj-card  { border: 1px solid var(--bdr); border-radius: 6px; }
+        .roi-grid  { grid-template-columns: 1fr; background: none; border: none; border-radius: 0; gap: 1rem; }
+        .roi-card  { border: 1px solid var(--bdr); border-radius: 6px; }
+        .team-grid { grid-template-columns: repeat(2,1fr); }
+        .prog-card.full { grid-column: 1; }
+
+        .hero-sep  { display: none; }
+        .hero-meta { gap: 1.25rem; }
+        .hero-scroll { display: none; }
+        .overview-grid { gap: 3rem; }
+
+        .foot-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 440px) {
+        .team-grid { grid-template-columns: 1fr 1fr; }
+        .stat-grid { grid-template-columns: 1fr 1fr; }
+    }
+    </style>
+</head>
+<body>
+
+<!-- Scroll progress bar -->
+<div id="progress"></div>
+
+<!-- ─── NAVIGATION ────────────────────────────────────────────── -->
+<nav id="nav">
+    <a href="#home" class="nav-logo">
+        <img src="logo.png" alt="IWC Logo">
+        <div class="nav-logo-text">
+            <span class="line1">Ilorin Web3 Conference</span>
+            <span class="line2">April 18, 2026 &nbsp;&middot;&nbsp; Ilorin, Nigeria</span>
+        </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#program">Program</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="https://lu.ma/ilorinweb3" target="_blank" rel="noopener noreferrer" class="nav-cta">Register</a></li>
+    </ul>
+    <button class="hamburger" id="ham" aria-label="Menu">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+
+<!-- ─── HERO ──────────────────────────────────────────────────── -->
+<section class="hero" id="home">
+    <div class="hero-grid"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+
+    <div class="hero-logo">
+        <img src="logo.png" alt="Ilorin Web3 Conference Logo">
+    </div>
+
+    <div class="hero-pill">Ilorin, Kwara State, Nigeria &nbsp;&middot;&nbsp; April 18, 2026</div>
+
+    <h1 class="hero-title">
+        <span class="plain">ILORIN</span>
+        <span class="red">WEB3</span>
+        <span class="green">CONFERENCE<span class="hero-year">'26</span></span>
+    </h1>
+
+    <p class="hero-theme">Building Africa's Decentralized Tomorrow from the Heart of the Middle Belt</p>
+
+    <div class="hero-meta">
+        <div class="hero-meta-item">
+            <span class="hm-label">Date</span>
+            <span class="hm-val">April 18, 2026</span>
+        </div>
+        <div class="hero-sep"></div>
+        <div class="hero-meta-item">
+            <span class="hm-label">Venue</span>
+            <span class="hm-val">Ilorin Innovative Hub</span>
+        </div>
+        <div class="hero-sep"></div>
+        <div class="hero-meta-item">
+            <span class="hm-label">Attendance</span>
+            <span class="hm-val">1,000 – 1,500 Participants</span>
+        </div>
+    </div>
+
+    <div class="hero-actions">
+        <a href="https://lu.ma/ilorinweb3" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Register on Lu.ma</a>
+        <a href="#about" class="btn btn-ghost">Learn More</a>
+    </div>
+
+    <div class="hero-scroll" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<!-- PIXEL DIVIDER -->
+<div class="pxdiv">
+    <div class="px px-g"></div><div class="px px-c"></div><div class="px px-w"></div>
+    <div class="px px-g"></div><div class="px px-c"></div><div class="px px-w"></div>
+    <div class="px px-g"></div><div class="px px-c"></div><div class="px px-w"></div>
+    <div class="px px-g"></div><div class="px px-c"></div><div class="px px-w"></div>
+    <div class="px px-g"></div><div class="px px-c"></div><div class="px px-w"></div>
+    <div class="px px-g"></div><div class="px px-c"></div><div class="px px-w"></div>
+    <div class="px px-g"></div><div class="px px-c"></div><div class="px px-w"></div>
+    <div class="px px-g"></div><div class="px px-c"></div><div class="px px-w"></div>
+</div>
+
+<!-- ─── OVERVIEW ──────────────────────────────────────────────── -->
+<section class="overview" id="about">
+    <div class="container">
+        <div class="overview-grid">
+            <div class="overview-text">
+                <div class="sec-label" data-a>Event Overview</div>
+                <h2 class="sec-title" data-a>Africa's Premier<br><span class="acc-g">Web3</span> Convening</h2>
+                <p data-a>The Ilorin Web3 Conference 2026 is a flagship ecosystem-building convening designed to accelerate Africa's transition from traditional, offchain systems to scalable, inclusive, onchain economies.</p>
+                <p data-a>Hosted in Ilorin, Nigeria — a fast-emerging innovation hub in the Middle Belt — the conference strategically connects developers, founders, policymakers, investors, creators, and enterprises to practical Web3 applications, capital, and partnerships.</p>
+                <p data-a>More than a conference, Ilorin Web3 is an activation platform combining hands-on technical workshops, live onchain demonstrations, policy dialogue, and high-value networking to drive real adoption and long-term ecosystem growth across Africa.</p>
+            </div>
+            <div class="stat-grid stagger" data-a="right">
+                <div class="stat-card">
+                    <div class="stat-num" data-count="1500">0</div>
+                    <div class="stat-lbl">Expected Participants</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num" data-count="5">0</div>
+                    <div class="stat-lbl">Program Tracks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">1 Day</div>
+                    <div class="stat-lbl">Intensive Format</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">Apr 18</div>
+                    <div class="stat-lbl">2026, Ilorin</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── WHY ───────────────────────────────────────────────────── -->
+<section class="why">
+    <div class="container">
+        <div class="sec-label" data-a>Strategic Context</div>
+        <h2 class="sec-title" data-a>Why Now. <span class="acc-r">Why Ilorin.</span></h2>
+        <div class="why-grid stagger">
+            <div class="why-card" data-a="left">
+                <div class="why-card-badge red">Why Now</div>
+                <p>Africa stands at a critical inflection point in decentralized technology adoption. While innovation has largely been concentrated in major urban centers, the next wave of growth will come from emerging regions with untapped talent and strong community networks.</p>
+                <p>The time to build infrastructure, develop talent, and establish partnerships is now — before the window for first-mover advantage closes.</p>
+            </div>
+            <div class="why-card" data-a="right">
+                <div class="why-card-badge">Why Ilorin</div>
+                <p style="font-weight:600; color:rgba(255,255,255,0.85); margin-bottom:1rem;">Ilorin Offers:</p>
+                <ul class="dot-list">
+                    <li>Strategic geographic positioning between Northern and Southern Nigeria</li>
+                    <li>A fast-growing youth and developer population</li>
+                    <li>Lower market saturation with high adoption potential</li>
+                    <li>Strong appetite for financial inclusion, digital ownership, and creator economies</li>
+                    <li>First-mover advantage for sponsors entering an emerging Web3 frontier market</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── OBJECTIVES ────────────────────────────────────────────── -->
+<section class="objectives" id="objectives">
+    <div class="container">
+        <div class="sec-label" data-a>What We Are Building</div>
+        <h2 class="sec-title" data-a>Conference <span class="acc-g">Objectives</span></h2>
+        <div class="obj-grid stagger">
+            <div class="obj-card">
+                <div class="obj-num">01</div>
+                <div class="obj-bar" style="background:var(--grn)"></div>
+                <div class="obj-title">Accelerate Web3 Adoption</div>
+                <p class="obj-desc">Drive real-world understanding and usage of blockchain technologies across finance, creativity, gaming, and digital identity.</p>
+            </div>
+            <div class="obj-card">
+                <div class="obj-num">02</div>
+                <div class="obj-bar" style="background:var(--red)"></div>
+                <div class="obj-title">Develop Technical Talent</div>
+                <p class="obj-desc">Equip developers and builders with practical skills through workshops, demos, and guided learning experiences.</p>
+            </div>
+            <div class="obj-card">
+                <div class="obj-num">03</div>
+                <div class="obj-bar" style="background:var(--cream)"></div>
+                <div class="obj-title">Enable On-Chain Economies</div>
+                <p class="obj-desc">Showcase live decentralized applications, on-chain payments, NFTs, DAOs, and emerging protocols in action.</p>
+            </div>
+            <div class="obj-card">
+                <div class="obj-num">04</div>
+                <div class="obj-bar" style="background:var(--blue2)"></div>
+                <div class="obj-title">Foster Strategic Partnership</div>
+                <p class="obj-desc">Connect projects, startups, investors, and communities to catalyze long-term collaboration and growth across the continent.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── PROGRAM ───────────────────────────────────────────────── -->
+<section class="program" id="program">
+    <div class="container">
+        <div class="sec-label" data-a>What To Expect</div>
+        <h2 class="sec-title" data-a>Program <span class="acc-g">Highlights</span></h2>
+        <div class="prog-grid stagger">
+            <div class="prog-card">
+                <div class="prog-badge">Keynote Sessions</div>
+                <p class="prog-desc">Industry leaders shaping Africa's decentralized future take the main stage to share vision, insights, and actionable strategies for the next generation of builders and founders.</p>
+            </div>
+            <div class="prog-card">
+                <div class="prog-badge">Hands-On Workshops</div>
+                <p class="prog-desc">Practical sessions designed for builders and developers at all experience levels — from smart contract fundamentals to advanced protocol design.</p>
+                <div class="tag-row">
+                    <span class="tag">Smart Contracts</span>
+                    <span class="tag">Wallets</span>
+                    <span class="tag">On-Chain Apps</span>
+                    <span class="tag">Security</span>
+                </div>
+            </div>
+            <div class="prog-card">
+                <div class="prog-badge">Project Showcases</div>
+                <p class="prog-desc">Early-stage African Web3 products and protocols present their work to a targeted audience of builders, investors, and ecosystem partners seeking opportunities in the region.</p>
+            </div>
+            <div class="prog-card">
+                <div class="prog-badge">Live On-Chain Demonstrations</div>
+                <p class="prog-desc">Real-time onchain activations proving what decentralized technology can do today, right in front of the audience.</p>
+                <div class="tag-row">
+                    <span class="tag">Payments</span>
+                    <span class="tag">NFTs</span>
+                    <span class="tag">DeFi</span>
+                    <span class="tag">DAOs</span>
+                </div>
+            </div>
+            <div class="prog-card full">
+                <div class="prog-badge">Community Networking</div>
+                <p class="prog-desc">Curated sessions for founders, builders, and partners to meet, collaborate, and establish relationships that extend well beyond the conference floor. Structured networking opportunities designed to maximize meaningful, long-term connections across the Web3 ecosystem in West Africa and beyond.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── AUDIENCE ──────────────────────────────────────────────── -->
+<section class="audience" id="audience">
+    <div class="container">
+        <div class="sec-label" data-a>Who Attends</div>
+        <h2 class="sec-title" data-a>Audience <span class="acc-g">Profile</span></h2>
+        <div class="aud-grid stagger">
+            <div class="aud-card">
+                <div class="aud-badge">Builders &amp; Developers</div>
+                <ul class="aud-list">
+                    <li>Web2 and Web3 developers</li>
+                    <li>Smart contract engineers</li>
+                    <li>Technical students and early-career engineers</li>
+                </ul>
+            </div>
+            <div class="aud-card">
+                <div class="aud-badge">Ecosystem Stakeholders</div>
+                <ul class="aud-list">
+                    <li>Community leads</li>
+                    <li>Investors and angel networks</li>
+                    <li>Web3 curious enterprises</li>
+                </ul>
+            </div>
+            <div class="aud-card">
+                <div class="aud-badge">Founders &amp; Entrepreneurs</div>
+                <ul class="aud-list">
+                    <li>Web3 startups</li>
+                    <li>Fintech and digital economy founders</li>
+                    <li>SME owners exploring blockchain adoption</li>
+                </ul>
+            </div>
+            <div class="aud-card">
+                <div class="aud-badge">Creators &amp; Digital Professionals</div>
+                <ul class="aud-list">
+                    <li>Artists, musicians, designers</li>
+                    <li>Content creators and gamers</li>
+                    <li>NFT and digital IP enthusiasts</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── TEAM ──────────────────────────────────────────────────── -->
+<section class="team" id="team">
+    <div class="container">
+        <div class="sec-label" data-a>The Organizers</div>
+        <h2 class="sec-title" data-a>Who We <span class="acc-g">Are</span></h2>
+        <div class="team-grid stagger">
+            <div class="team-card">
+                <div class="team-av">OA</div>
+                <div class="team-name">Omoteji Abdulsalam</div>
+                <div class="team-role">Chief Host<br>Multichain Creator</div>
+            </div>
+            <div class="team-card">
+                <div class="team-av">IS</div>
+                <div class="team-name">Ilemona Samuel</div>
+                <div class="team-role">Sui Nigeria<br>Kwara Lead</div>
+            </div>
+            <div class="team-card">
+                <div class="team-av">AA</div>
+                <div class="team-name">Abdulfatah Abdullahi</div>
+                <div class="team-role">Founder<br>Onboard3</div>
+            </div>
+            <div class="team-card">
+                <div class="team-av">OB</div>
+                <div class="team-name">Olagunju Bolatito</div>
+                <div class="team-role">Project Manager</div>
+            </div>
+            <div class="team-card">
+                <div class="team-av">QA</div>
+                <div class="team-name">Abdulqoyyum Abdulfatai</div>
+                <div class="team-role">Lead Designer<br>WAGMI</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── EVENTS ────────────────────────────────────────────────── -->
+<section class="events" id="events">
+    <div class="container">
+        <div class="sec-label" data-a>Upcoming Events</div>
+        <h2 class="sec-title" data-a>Register For <span class="acc-b">An Event</span></h2>
+        <div class="events-grid">
+
+            <!-- Event Card -->
+            <div class="ev-card" data-a="left">
+                <div class="ev-head">
+                    <div class="ev-tag">Flagship Event &middot; 2026</div>
+                    <div class="ev-title">Ilorin Web3 Conference 2026</div>
+                    <div class="ev-theme">Building Africa's Decentralized Tomorrow from the Heart of the Middle Belt</div>
+                </div>
+                <div class="ev-body">
+                    <div class="ev-row">
+                        <span class="ev-lbl">Date</span>
+                        <span class="ev-val">Saturday, April 18, 2026</span>
+                    </div>
+                    <div class="ev-row">
+                        <span class="ev-lbl">Venue</span>
+                        <span class="ev-val">Ilorin Innovative Hub, Ilorin, Kwara State, Nigeria</span>
+                    </div>
+                    <div class="ev-row">
+                        <span class="ev-lbl">Format</span>
+                        <span class="ev-val">Conference, Workshops, Demos, Networking, Community Activations</span>
+                    </div>
+                    <div class="ev-row">
+                        <span class="ev-lbl">Capacity</span>
+                        <span class="ev-val">1,000 – 1,500 Curated Participants</span>
+                    </div>
+                    <div class="ev-row">
+                        <span class="ev-lbl">Audience</span>
+                        <span class="ev-val">Developers, Founders, Investors, Creators, Enterprises</span>
+                    </div>
+                    <div class="ev-row">
+                        <span class="ev-lbl">Contact</span>
+                        <span class="ev-val">ilorinweb3conference@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registration Block -->
+            <div class="reg-block" data-a="right">
+                <div class="reg-header">
+                    <h3>Secure Your Spot</h3>
+                    <p>Registration for Ilorin Web3 Conference 2026 is now open via Lu.ma. Click below to reserve your place at Africa's premier Web3 gathering in Ilorin.</p>
+                </div>
+
+                <div class="reg-perks">
+                    <div class="reg-perk"><div class="reg-perk-dot"></div>Access to all keynote sessions and panels</div>
+                    <div class="reg-perk"><div class="reg-perk-dot"></div>Hands-on workshop participation</div>
+                    <div class="reg-perk"><div class="reg-perk-dot"></div>Live on-chain demonstrations</div>
+                    <div class="reg-perk"><div class="reg-perk-dot"></div>Curated networking sessions</div>
+                    <div class="reg-perk"><div class="reg-perk-dot"></div>Project showcase access</div>
+                    <div class="reg-perk"><div class="reg-perk-dot"></div>Conference welcome pack</div>
+                </div>
+
+                <div class="reg-divider"></div>
+
+                <a href="https://lu.ma/ilorinweb3" target="_blank" rel="noopener noreferrer" class="btn-luma">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 3h6v6M10 14L21 3M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
+                    </svg>
+                    Register on Lu.ma
+                </a>
+
+                <div class="reg-note">
+                    Registration is managed via Lu.ma.<br>You will be redirected to complete your registration.
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ─── CONTACT ───────────────────────────────────────────────── -->
+<section class="contact" id="contact">
+    <div class="contact-inner container">
+        <div class="sec-label" data-a>Get In Touch</div>
+        <h2 class="contact-title" data-a>Join Us In Shaping<br>Africa's Decentralized Future</h2>
+        <p class="contact-sub" data-a>From the heart of the Middle Belt, we are building the onchain infrastructure that Africa deserves. Come build with us.</p>
+
+        <div class="contact-links" data-a>
+            <div>
+                <div class="cl-lbl">Email</div>
+                <a href="mailto:ilorinweb3conference@gmail.com" class="cl-link">ilorinweb3conference@gmail.com</a>
+            </div>
+            <div>
+                <div class="cl-lbl">X (Twitter)</div>
+                <a href="https://x.com/ilorinweb3con" target="_blank" rel="noopener noreferrer" class="cl-link">@ilorinweb3con</a>
+            </div>
+        </div>
+
+        <a href="https://lu.ma/ilorinweb3" target="_blank" rel="noopener noreferrer" class="btn btn-solid" data-a>Register on Lu.ma</a>
+    </div>
+</section>
+
+<!-- PIXEL DIVIDER -->
+<div class="pxdiv">
+    <div class="px px-g"></div><div class="px px-c"></div><div class="px px-w"></div>
+    <div class="px px-g"></div><div class="px px-c"></div><div class="px px-w"></div>
+    <div class="px px-g"></div><div class="px px-c"></div><div class="px px-w"></div>
+    <div class="px px-g"></div><div class="px px-c"></div><div class="px px-w"></div>
+    <div class="px px-g"></div><div class="px px-c"></div><div class="px px-w"></div>
+    <div class="px px-g"></div><div class="px px-c"></div><div class="px px-w"></div>
+    <div class="px px-g"></div><div class="px px-c"></div><div class="px px-w"></div>
+    <div class="px px-g"></div><div class="px px-c"></div><div class="px px-w"></div>
+</div>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────── -->
+<footer>
+    <div class="foot-inner">
+        <span class="foot-copy">&copy; 2026 Ilorin Web3 Conference. All rights reserved.</span>
+        <ul class="foot-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#program">Program</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="mailto:ilorinweb3conference@gmail.com">Contact</a></li>
+        </ul>
+    </div>
+</footer>
+
+<!-- ─── SCRIPTS ───────────────────────────────────────────────── -->
+<script>
+/* ── Mobile nav ── */
+const ham   = document.getElementById('ham');
+const links = document.getElementById('navLinks');
+ham.addEventListener('click', () => {
+    ham.classList.toggle('open');
+    links.classList.toggle('open');
+});
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    ham.classList.remove('open');
+    links.classList.remove('open');
+}));
+
+/* ── Scroll progress bar ── */
+window.addEventListener('scroll', () => {
+    const s  = document.documentElement;
+    const p  = (s.scrollTop / (s.scrollHeight - s.clientHeight)) * 100;
+    document.getElementById('progress').style.width = p + '%';
+}, { passive: true });
+
+/* ── Nav scroll state ── */
+window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+/* ── Intersection Observer – scroll reveal ── */
+const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            e.target.classList.add('in-view');
+            revealObs.unobserve(e.target);
+        }
+    });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('[data-a], .stagger').forEach(el => revealObs.observe(el));
+
+/* ── Counter animation ── */
+function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+function animateCount(el) {
+    const target = parseInt(el.dataset.count);
+    if (isNaN(target)) return;
+    const duration = 1800;
+    const start = performance.now();
+    function tick(now) {
+        const elapsed  = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const val      = Math.round(easeOutCubic(progress) * target);
+        el.textContent = val.toLocaleString();
+        if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+}
+
+const counterObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            e.target.querySelectorAll('[data-count]').forEach(animateCount);
+            counterObs.unobserve(e.target);
+        }
+    });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.stat-grid').forEach(el => counterObs.observe(el));
+
+/* ── Smooth active nav highlight ── */
+const sections = document.querySelectorAll('section[id]');
+const navAs = document.querySelectorAll('.nav-links a[href^="#"]');
+const activeObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            navAs.forEach(a => {
+                a.style.color = '';
+                if (a.getAttribute('href') === '#' + e.target.id) {
+                    a.style.color = 'var(--wht)';
+                }
+            });
+        }
+    });
+}, { threshold: 0.4 });
+sections.forEach(s => activeObs.observe(s));
+</script>
+
+</body>
+</html>
